@@ -1,14 +1,17 @@
 from django.shortcuts import render
+from .models import Product, Order
 
 # Create your views here.
 def catalog(request):
-    return render(request,'catalog')
+    products = Product.objects.all()
+    return render(request,'catalog.html', {"products": products})
 
 def order_create(request):
     return render(request,'order_create.html')
 
 def orders(request):
-    return render(request,'orders.html')
+    orders = Order.objects.all()
+    return render(request,'orders.html', {"orders": orders})
 
 def product_detail(request):
     return render(request,'product_detail.html')
